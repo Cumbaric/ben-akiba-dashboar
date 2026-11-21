@@ -1,6 +1,7 @@
 import { supabase } from '@/lib/supabase'
 import { sortUpcomingFirst, sortForMonth } from '@/lib/sortEvents'
 import { monthRange } from '@/lib/months'
+import { fetchAllReservations } from '@/lib/fetchAllReservations'
 import Link from 'next/link'
 import AdminBar from '../AdminBar'
 import styles from './standup.module.css'
@@ -25,9 +26,7 @@ export default async function StandupPage({ searchParams }) {
   const backHref = range ? `/mesec/${mesec}` : '/'
 
   // Dohvati rezervacije za statistiku po eventu
-  const { data: reservations } = await supabase
-    .from('reservations')
-    .select('event_id, section, num_people, confirmed')
+  const reservations = await fetchAllReservations('event_id, section, num_people, confirmed')
 
   // Agregacija: TC (tickets), TL (telefonom), FR (free), PV (potvrđeni). UK = TC + TL + FR
   const stats = {}

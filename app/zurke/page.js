@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { supabase } from '@/lib/supabase'
 import { sortUpcomingFirst, sortForMonth } from '@/lib/sortEvents'
 import { monthRange } from '@/lib/months'
+import { fetchAllReservations } from '@/lib/fetchAllReservations'
 import Link from 'next/link'
 import AdminBar from '../AdminBar'
 import styles from './zurke.module.css'
@@ -39,9 +40,7 @@ export default async function ZurkePage({ searchParams }) {
   const backHref = range ? `/mesec/${mesec}` : '/'
 
   // Dohvati broj rezervacija po eventu
-  const { data: reservations } = await supabase
-    .from('reservations')
-    .select('event_id, num_people')
+  const reservations = await fetchAllReservations('event_id, num_people')
 
   // Zbir rezervacija po event_id
   const reservationCounts = {}
