@@ -645,10 +645,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .main {
-    padding: 18px 12px;
-  }
-
   /* ☰ meni umesto reda linkova */
   .nav {
     height: 56px;
@@ -691,27 +687,6 @@
     margin-left: 0;
     margin-top: 6px;
     justify-content: center;
-  }
-
-  /* Dugmad u zaglavlju stranice: mreža 2 kolone umesto nasumičnog prelamanja */
-  .headerActions {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px !important;
-    width: 100%;
-  }
-
-  .headerActions > button,
-  .headerActions > a {
-    width: 100%;
-    min-height: 46px;
-    justify-content: center;
-    text-align: center;
-    padding: 10px 8px !important;
-  }
-
-  .pageTitle {
-    font-size: 20px;
   }
 }
 

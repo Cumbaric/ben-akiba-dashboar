@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react'
 import styles from './nye.module.css'
 import { VENUE_META } from './nyePdf'
-import { smsHref, telHref } from '@/lib/phone'
 
 const VENUE_STYLE = {
   ground_floor: { cls: 'ground', icon: '👥' },
@@ -50,8 +49,8 @@ function GuestRow({ row, onUpdate, onDelete }) {
     return (
       <div className={`${styles.row} ${styles.editingRow}`}>
         <input className={styles.input} value={form.name} onChange={f('name')} placeholder="Ime i prezime" autoFocus />
-        <input className={styles.input} value={form.phone} onChange={f('phone')} placeholder="Telefon" type="tel" inputMode="tel" />
-        <input className={`${styles.input} ${styles.numInput}`} type="number" inputMode="numeric" min="1" value={form.num_people}
+        <input className={styles.input} value={form.phone} onChange={f('phone')} placeholder="Telefon" />
+        <input className={`${styles.input} ${styles.numInput}`} type="number" min="1" value={form.num_people}
           onChange={e => setForm(v => ({ ...v, num_people: parseInt(e.target.value, 10) || 1 }))} />
         <span />
         <input className={styles.input} value={form.note} onChange={f('note')} placeholder="Napomena" />
@@ -66,15 +65,7 @@ function GuestRow({ row, onUpdate, onDelete }) {
   return (
     <div className={styles.row}>
       <span className={`${styles.cell} ${styles.nameCell}`} onClick={startEdit}>{row.name || dash}</span>
-      <span className={`${styles.cell} ${styles.phoneCell}`} onClick={startEdit}>
-        <span>{row.phone || dash}</span>
-        {telHref(row.phone) && (
-          <span className={styles.contactLinks} onClick={e => e.stopPropagation()}>
-            <a href={telHref(row.phone)} title="Pozovi">📞</a>
-            <a href={smsHref(row.phone)} title="Pošalji SMS">✉</a>
-          </span>
-        )}
-      </span>
+      <span className={styles.cell} onClick={startEdit}>{row.phone || dash}</span>
       <span className={`${styles.cell} ${styles.numCell}`} onClick={startEdit}>{row.num_people}</span>
       <label className={styles.check}>
         <input type="checkbox" checked={row.ticket_bought}
@@ -108,8 +99,8 @@ function AddRow({ venue, onAdd }) {
   return (
     <div className={`${styles.row} ${styles.addingRow}`}>
       <input className={styles.input} value={form.name} onChange={f('name')} placeholder="Ime i prezime" autoFocus />
-      <input className={styles.input} value={form.phone} onChange={f('phone')} placeholder="Telefon" type="tel" inputMode="tel" />
-      <input className={`${styles.input} ${styles.numInput}`} type="number" inputMode="numeric" min="1" value={form.num_people}
+      <input className={styles.input} value={form.phone} onChange={f('phone')} placeholder="Telefon" />
+      <input className={`${styles.input} ${styles.numInput}`} type="number" min="1" value={form.num_people}
         onChange={e => setForm(v => ({ ...v, num_people: parseInt(e.target.value, 10) || 1 }))} />
       <label className={styles.check}>
         <input type="checkbox" checked={form.ticket_bought}

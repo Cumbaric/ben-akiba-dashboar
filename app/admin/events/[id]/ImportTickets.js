@@ -95,7 +95,7 @@ export default function ImportTickets({ event, reservations }) {
 
       {open && (
         <div style={{
-          gridColumn: '1 / -1', flexBasis: '100%', background: 'var(--bg-card)', border: '1px solid var(--border)',
+          flexBasis: '100%', background: 'var(--bg-card)', border: '1px solid var(--border)',
           borderRadius: 'var(--radius)', padding: 16, marginTop: 6,
         }}>
           <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 10 }}>
