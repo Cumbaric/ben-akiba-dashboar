@@ -228,7 +228,7 @@ export default function NyeBoard({ initialRows, initialSettings, isAdmin }) {
         </div>
         <div className={styles.topActions}>
           {isAdmin && <a href="/admin" className={styles.ghostBtn}>← Admin panel</a>}
-          <button className={styles.ghostBtn} onClick={logout}>Odjavi se</button>
+          <button className={`${styles.ghostBtn} ${styles.logoutBtn}`} onClick={logout}>Odjavi se</button>
         </div>
       </div>
 
