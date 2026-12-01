@@ -1,28 +1,32 @@
 import { NextResponse } from 'next/server'
-import { isValidCredentials } from '@/lib/auth'
+import { authenticate } from '@/lib/auth'
 import { cookies } from 'next/headers'
+import { SESSION_COOKIE, SESSION_MAX_AGE, createSessionToken } from '@/lib/session'
 
 export async function POST(request) {
-  const { username, password } = await request.json()
+  let body
+  try { body = await request.json() } catch { body = {} }
+  const { username, password } = body
 
-  if (!isValidCredentials(username, password)) {
+  const role = authenticate(username, password)
+  if (!role) {
     return NextResponse.json({ error: 'Pogrešni podaci' }, { status: 401 })
   }
 
   const cookieStore = await cookies()
-  cookieStore.set('admin_session', 'authenticated', {
+  cookieStore.set(SESSION_COOKIE, await createSessionToken(role), {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    maxAge: 60 * 60 * 8, // 8 hours
+    maxAge: SESSION_MAX_AGE,
     path: '/',
   })
 
-  return NextResponse.json({ ok: true })
+  return NextResponse.json({ ok: true, role })
 }
 
 export async function DELETE() {
   const cookieStore = await cookies()
-  cookieStore.delete('admin_session')
+  cookieStore.delete(SESSION_COOKIE)
   return NextResponse.json({ ok: true })
 }

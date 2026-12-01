@@ -3,6 +3,9 @@ import { supabase } from '@/lib/supabase'
 import { getSession } from '@/lib/auth'
 
 export async function GET(request) {
+  const isAdmin = await getSession()
+  if (!isAdmin) return NextResponse.json({ error: 'Neovlašćen pristup' }, { status: 401 })
+
   const { searchParams } = new URL(request.url)
   const eventId = searchParams.get('event_id')
 

@@ -28,6 +28,9 @@ export default function AdminNav() {
         <Link href="/admin/zurke" className={styles.navLink}>
           🎉 Žurke
         </Link>
+        <Link href="/nova-godina" className={styles.navLink}>
+          🎆 Nova godina
+        </Link>
         <Link href="/admin/events/new" className={styles.navLink}>
           ➕ Novi događaj
         </Link>
