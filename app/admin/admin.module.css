@@ -645,10 +645,85 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .nav {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 12px 16px;
-    gap: 8px;
+  .main {
+    padding: 18px 12px;
   }
+
+  /* ☰ meni umesto reda linkova */
+  .nav {
+    height: 56px;
+    padding: 0 12px;
+  }
+
+  .nav .navToggle {
+    display: flex;
+  }
+
+  .navLinks {
+    display: none;
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px 12px 14px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav .navLinksOpen {
+    display: flex;
+  }
+
+  .navLink,
+  .logoutBtn {
+    padding: 14px 14px;
+    min-height: 48px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+  }
+
+  .logoutBtn {
+    margin-left: 0;
+    margin-top: 6px;
+    justify-content: center;
+  }
+
+  /* Dugmad u zaglavlju stranice: mreža 2 kolone umesto nasumičnog prelamanja */
+  .headerActions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .headerActions > button,
+  .headerActions > a {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 8px !important;
+  }
+
+  .pageTitle {
+    font-size: 20px;
+  }
+}
+
+.navToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 20px;
 }

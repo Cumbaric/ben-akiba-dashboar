@@ -51,7 +51,7 @@ export default async function EventDetailPage({ params }) {
               {day} {date}.{month}.{year} &nbsp;·&nbsp; {(nightEvents || []).length} {(nightEvents || []).length === 1 ? 'sprat' : 'sprata/spratova'}
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div className={styles.headerActions} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <NightDownloadPDF events={nightEvents || []} reservations={nightRes || []} />
             <Link href={`/admin/zurke/${String(event.date).slice(0, 7)}`} className={styles.btnSecondary} style={{ padding: '10px 18px', display: 'inline-flex', alignItems: 'center' }}>
               ← Nazad
@@ -77,7 +77,7 @@ export default async function EventDetailPage({ params }) {
             {day} {date}.{month}.{year} &nbsp;·&nbsp; {event.time} &nbsp;·&nbsp; {event.performer}
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <div className={styles.headerActions} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <ImportTickets event={event} reservations={reservations || []} />
           <DownloadPDF event={event} reservations={reservations || []} />
           <Link href={`/admin/events/edit?id=${event.id}`} className={styles.editBtn} style={{ padding: '10px 18px' }}>
