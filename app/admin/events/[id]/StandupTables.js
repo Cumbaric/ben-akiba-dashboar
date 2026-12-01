@@ -3,6 +3,14 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import styles from './event.module.css'
+import { smsHref } from '@/lib/phone'
+
+function SmsCell({ phone }) {
+  const href = smsHref(phone)
+  return href
+    ? <a className={styles.smsBtn} href={href} title="Pošalji SMS">✉</a>
+    : <span className={`${styles.smsBtn} ${styles.smsBtnOff}`} title="Nema broja telefona">✉</span>
+}
 
 const SECTIONS = [
   { key: 'tickets', label: 'tickets.rs', color: 'var(--pink)' },
@@ -54,6 +62,7 @@ function ReservationRow({ row, onUpdate, onDelete, runningTotal }) {
         <td><input className={styles.inlineInput} type="number" min="1" value={form.num_people} onChange={e => setForm(f => ({ ...f, num_people: parseInt(e.target.value) || 1 }))} style={{ width: 60 }} /></td>
         <td></td>
         <td style={{ color: 'var(--text-secondary)' }}>{runningTotal}</td>
+        <td></td>
         <td>
           <div style={{ display: 'flex', gap: 6 }}>
             <button className={styles.confirmBtn} onClick={save} disabled={isPending}>✓</button>
@@ -82,6 +91,7 @@ function ReservationRow({ row, onUpdate, onDelete, runningTotal }) {
       <td className={styles.totalCell} style={{ color: runningTotal < 0 ? 'var(--red)' : runningTotal <= 5 ? 'var(--yellow)' : 'var(--text-primary)' }}>
         {runningTotal}
       </td>
+      <td><SmsCell phone={row.phone} /></td>
       <td>
         <button className={styles.deleteSmBtn} onClick={del} disabled={isPending}>🗑</button>
       </td>
@@ -145,6 +155,7 @@ function SectionTable({ section, rows, capacity, eventId, onRefresh }) {
               <th>Br. osoba</th>
               <th>+</th>
               <th>Slobodno</th>
+              <th>SMS</th>
               <th></th>
             </tr>
           </thead>
@@ -165,6 +176,7 @@ function SectionTable({ section, rows, capacity, eventId, onRefresh }) {
                 <td><input className={styles.inlineInput} type="number" min="1" value={newRow.num_people} onChange={e => setNewRow(f => ({ ...f, num_people: parseInt(e.target.value) || 1 }))} style={{ width: 60 }} /></td>
                 <td></td>
                 <td></td>
+                <td></td>
                 <td>
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button className={styles.confirmBtn} onClick={addRow} disabled={isPending}>✓</button>
@@ -174,7 +186,7 @@ function SectionTable({ section, rows, capacity, eventId, onRefresh }) {
               </tr>
             ) : (
               <tr>
-                <td colSpan={6}>
+                <td colSpan={7}>
                   <button className={styles.addRowBtn} onClick={() => setAdding(true)}>+ Dodaj rezervaciju</button>
                 </td>
               </tr>

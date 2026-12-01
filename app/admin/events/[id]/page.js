@@ -3,6 +3,7 @@ import Link from 'next/link'
 import StandupTables from './StandupTables'
 import NightTables from './NightTables'
 import DownloadPDF from './DownloadPDF'
+import ImportTickets from './ImportTickets'
 import NightDownloadPDF from './NightDownloadPDF'
 import styles from '../../admin.module.css'
 
@@ -77,6 +78,7 @@ export default async function EventDetailPage({ params }) {
           </p>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <ImportTickets event={event} reservations={reservations || []} />
           <DownloadPDF event={event} reservations={reservations || []} />
           <Link href={`/admin/events/edit?id=${event.id}`} className={styles.editBtn} style={{ padding: '10px 18px' }}>
             ✏️ Uredi događaj

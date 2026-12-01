@@ -3,6 +3,14 @@
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import styles from './event.module.css'
+import { smsHref } from '@/lib/phone'
+
+function SmsCell({ phone }) {
+  const href = smsHref(phone)
+  return href
+    ? <a className={styles.smsBtn} href={href} title="Pošalji SMS">✉</a>
+    : <span className={`${styles.smsBtn} ${styles.smsBtnOff}`} title="Nema broja telefona">✉</span>
+}
 
 export const SECTIONS = [
   { key: 'ground_floor', label: 'GROUND FLOOR (dole)', color: 'var(--green)' },
@@ -41,6 +49,7 @@ function ReservationRow({ row, onUpdate, runningTotal }) {
         <td><input className={styles.inlineInput} value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="Telefon" /></td>
         <td><input className={styles.inlineInput} type="number" min="1" value={form.num_people} onChange={e => setForm(f => ({ ...f, num_people: parseInt(e.target.value) || 1 }))} style={{ width: 60 }} /></td>
         <td style={{ color: 'var(--text-secondary)' }}>{runningTotal}</td>
+        <td></td>
         <td>
           <div style={{ display: 'flex', gap: 6 }}>
             <button className={styles.confirmBtn} onClick={save} disabled={isPending}>✓</button>
@@ -59,6 +68,7 @@ function ReservationRow({ row, onUpdate, runningTotal }) {
       <td className={styles.totalCell} style={{ color: runningTotal < 0 ? 'var(--red)' : runningTotal <= 5 ? 'var(--yellow)' : 'var(--text-primary)' }}>
         {runningTotal}
       </td>
+      <td><SmsCell phone={row.phone} /></td>
       <td>
         <button className={styles.deleteSmBtn} onClick={del} disabled={isPending}>🗑</button>
       </td>
@@ -126,6 +136,7 @@ export function ZurkaSection({ section, rows, event, onRefresh }) {
               <th>Telefon</th>
               <th>Br. osoba</th>
               <th>Rezervacije</th>
+              <th>SMS</th>
               <th></th>
             </tr>
           </thead>
@@ -144,6 +155,7 @@ export function ZurkaSection({ section, rows, event, onRefresh }) {
                 <td><input className={styles.inlineInput} value={newRow.phone} onChange={e => setNewRow(f => ({ ...f, phone: e.target.value }))} placeholder="Telefon" /></td>
                 <td><input className={styles.inlineInput} type="number" min="1" value={newRow.num_people} onChange={e => setNewRow(f => ({ ...f, num_people: parseInt(e.target.value) || 1 }))} style={{ width: 60 }} /></td>
                 <td></td>
+                <td></td>
                 <td>
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button className={styles.confirmBtn} onClick={addRow} disabled={isPending}>✓</button>
@@ -153,7 +165,7 @@ export function ZurkaSection({ section, rows, event, onRefresh }) {
               </tr>
             ) : (
               <tr>
-                <td colSpan={5}>
+                <td colSpan={6}>
                   <button className={styles.addRowBtn} onClick={() => setAdding(true)}>+ Dodaj rezervaciju</button>
                 </td>
               </tr>
